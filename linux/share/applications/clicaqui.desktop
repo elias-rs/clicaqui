@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Clicaqui
+Comment=Aprenda a usar o mouse
+Exec=clicaqui
+Icon=clicaqui
+Terminal=false
+Categories=Education;
+Keywords=mouse;clique;arrastar;
+StartupWMClass=clicaqui
