@@ -529,11 +529,17 @@ mod testes {
             "clicaqui"
         });
         fs::copy(std::env::current_exe().unwrap(), &exe).unwrap();
-        let mut p = Command::new(&exe)
-            .args(["--ignored", "--exact", "atualizador::testes::fica_aberto"])
-            .stdout(Stdio::null())
-            .spawn()
-            .unwrap();
+        // Logo após a cópia, o Linux pode dizer que o arquivo ainda está em uso por outro teste
+        let mut p = (0..20)
+            .find_map(|_| {
+                Command::new(&exe)
+                    .args(["--ignored", "--exact", "atualizador::testes::fica_aberto"])
+                    .stdout(Stdio::null())
+                    .spawn()
+                    .map_err(|_| std::thread::sleep(Duration::from_millis(100)))
+                    .ok()
+            })
+            .expect("o programa de teste abre");
         std::thread::sleep(Duration::from_millis(700));
         let novo = d.path().join("baixado");
         fs::write(&novo, "programa novo").unwrap();
