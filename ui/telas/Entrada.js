@@ -4,14 +4,14 @@ import { vai } from '../nucleo/app.js';
 import { Comum } from '../nucleo/comum.js';
 import { toca } from '../nucleo/som.js';
 
-const MODOS = ['basico', 'basico', 'infantil'],
-  ROT = { basico: 'Básico', infantil: 'Infantil' },
+const MODOS = ['infantil', 'jovem', 'basico', 'basico'],
+  ROT = { basico: 'Básico', infantil: 'Infantil', jovem: 'Jovem' },
   CORES = ['f5', 'f2e', 'f4', 'f3', 'f2d', 'f1'];
 const campo = id => (document.getElementById(id) || {}).value || '';
 export default class Entrada extends Comum {
   constructor(p) {
     super(p);
-    this.state = { tela: 'lista', sel: 0, modo: 1, erro: '', ocupado: false, codigo: '', nota: '', ap: this.lerAp(p) };
+    this.state = { tela: 'lista', sel: 0, modo: 2, erro: '', ocupado: false, codigo: '', nota: '', ap: this.lerAp(p) };
     this.foco = el => {
       if (el) setTimeout(() => el.isConnected && el.focus(), 80);
     };
@@ -60,7 +60,8 @@ export default class Entrada extends Comum {
       await api('entrar', { id: r.id, senha });
       this.destino = 'Trilha';
       // Quem nunca usou começa com alvos maiores e clique duplo mais lento. Dá para mudar nas configurações
-      this.dados = this.state.modo === 0 ? { kv: { 'clicaqui-aparencia': JSON.stringify({ ...this.state.ap, grande: true, calmo: true }) } } : null;
+      this.dados =
+        this.state.modo === 2 ? { kv: { 'clicaqui-aparencia': JSON.stringify({ ...this.state.ap, grande: true, calmo: true }) } } : null;
       this.setState({ tela: 'codigo', codigo: r.codigo });
     });
   }
@@ -211,7 +212,7 @@ export default class Entrada extends Comum {
       teclaC: enter(() => this.criar()),
       teclaR: enter(() => this.recuperar()),
       aviso: noPrograma ? '' : 'Modo de ensaio: nada será gravado.',
-      modos: ['Nunca usei', 'Já usei um pouco', 'Criança'].map((nome, i) => ({
+      modos: ['Criança', 'Jovem', 'Nunca usei', 'Já usei um pouco'].map((nome, i) => ({
         nome,
         on: s.modo === i,
         pegar: () => this.setState({ modo: i })

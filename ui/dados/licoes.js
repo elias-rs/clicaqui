@@ -126,6 +126,56 @@ export const JOGOS = [
   { id: 'detetive', nome: 'Detetive', txt: 'Botão direito espia, esquerdo pega', n: 25 },
   { id: 'voo', nome: 'Voo de balão', txt: 'Segure para subir', n: 30 }
 ];
-export const POR = { basico: 10, infantil: 5 };
-export const LISTA = { basico: BASICO, infantil: INFANTIL };
-export const GRUPOS = { basico: UNIDADES, infantil: MUNDOS };
+// Fase Jovem: alvos menores, mais ritmo e tarefas de quem edita, estuda e joga
+export const DESAFIOS = [
+  { nome: 'Mira', oq: 'Parar e acertar no ponto', cor: 'f5' },
+  { nome: 'Reflexo', oq: 'Decidir o gesto e agir rápido', cor: 'f4' },
+  { nome: 'Estúdio', oq: 'Ajustes finos de som e vídeo', cor: 'f3' },
+  { nome: 'Trabalhos da escola', oq: 'Textos, fotos e arquivos', cor: 'f2e' },
+  { nome: 'Duas mãos', oq: 'Mouse e teclado ao mesmo tempo', cor: 'f2d' },
+  { nome: 'Nível máximo', oq: 'Tudo junto, com pouca margem', cor: 'f5' }
+];
+export const JOVEM = [
+  // 1. Mira
+  L('Aquecimento', 'apontar', { n: 12, tam: 56, tempo: 600 }, 75),
+  L('Pista estreita', 'caminho', { formas: ['onda', 'degraus'], larg: 42 }, 75),
+  L('Na mosca', 'clicar', { n: 18, tam: 44 }, 80),
+  L('Curva fechada', 'caminho', { formas: ['onda2', 'caracol'], larg: 40 }, 75),
+  L('Alvo que foge', 'clicar', { n: 18, tam: 62, anda: 110 }, 75),
+  // 2. Reflexo
+  L('Sequência rápida', 'clicar', { n: 12, tam: 60, ordem: true }, 80),
+  L('Direito ou esquerdo?', 'clicar', { n: 20, tam: 72, gesto: 'misto' }, 80),
+  L('Duplo na hora', 'clicar', { n: 10, tam: 66, gesto: 'duplo', juntos: 3 }, 75),
+  L('Segure e solte', 'segurar', { n: 10, faixa: 13 }, 75),
+  L('Trinta alvos', 'clicar', { n: 30, tam: 54, anda: 80 }, 80),
+  // 3. Estúdio
+  L('Volume no ponto', 'deslizar', { n: 7, folga: 3 }, 75),
+  L('O instante do corte', 'segurar', { n: 8, faixa: 11 }, 75),
+  L('Montar a sequência', 'arrastar', { n: 10, tam: 74, sorte: true }, 80),
+  L('Ver de perto', 'zoom', { n: 7, folga: 0.08 }, 75),
+  L('Achar a cena', 'rolar', { n: 6, itens: 70 }, 75),
+  // 4. Trabalhos da escola
+  L('Selecionar a citação', 'texto', { n: 7, modo: 'trecho' }, 75),
+  L('Mudar a ordem do texto', 'copiar', { n: 5, modo: 'texto', recorta: true }, 80),
+  L('Separar as fotos', 'escolher', { n: 5, qtd: 5 }, 80),
+  L('Ficha de inscrição', 'formulario', { n: 14 }, 85),
+  L('A pasta do trabalho', 'mesa', { faz: ['nova', 'varios', 'pasta', 'abrir', 'pasta', 'lixo'] }, 80),
+  // 5. Duas mãos
+  L('Do primeiro ao último', 'faixa', { n: 7 }, 80),
+  L('Cópia com Ctrl', 'arrastar', { n: 7, tam: 76, ctrl: true }, 80),
+  L('Cópia de segurança', 'copiar', { n: 6, modo: 'arquivo' }, 80),
+  L('Palavra, linha, parágrafo', 'texto', { n: 8, modo: 'cliques' }, 80),
+  L('Janelas lado a lado', 'janela', { faz: ['mover', 'tamanho', 'mover', 'tamanho', 'maximizar', 'restaurar', 'fechar'] }, 80),
+  // 6. Nível máximo
+  L('Fio da navalha', 'caminho', { formas: ['degraus', 'caracol', 'onda'], larg: 36 }, 75),
+  L('Laço perfeito', 'lacar', { n: 7, linhas: 4, colunas: 7 }, 80),
+  L('Desenho de uma vez', 'ligar', { formas: ['estrela', 'barco', 'coracao', 'peixe'] }, 85),
+  L('Mutirão de arquivos', 'mesa', { faz: ['varios', 'nova', 'pasta', 'varios', 'lixo', 'abrir', 'nova', 'pasta', 'lixo'] }, 85),
+  L('Prova final', 'clicar', { n: 36, tam: 46, anda: 90 }, 85)
+];
+export const POR = { basico: 10, infantil: 5, jovem: 5 };
+export const LISTA = { basico: BASICO, infantil: INFANTIL, jovem: JOVEM };
+export const GRUPOS = { basico: UNIDADES, infantil: MUNDOS, jovem: DESAFIOS };
+// Criança e jovem não veem a trilha um do outro. Quem já é adulto pode visitar as três
+export const ABAS = { infantil: ['infantil', 'basico'], jovem: ['jovem', 'basico'], basico: ['infantil', 'jovem', 'basico'] };
+export const NOME_MODO = { infantil: 'Infantil', jovem: 'Jovem', basico: 'Básico' };

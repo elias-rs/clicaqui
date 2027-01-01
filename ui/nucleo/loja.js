@@ -2,7 +2,14 @@ import { api } from './ponte.js';
 import { LISTA } from '../dados/licoes.js';
 
 // ===== Dados do perfil aberto. Só saem da memória cifrados, pelo núcleo em Rust. O visitante não grava nada =====
-const novo = () => ({ kv: {}, prog: { basico: {}, infantil: {} }, base: { basico: 0, infantil: 0 }, dias: [], jogos: {}, mira: 0 });
+const novo = () => ({
+  kv: {},
+  prog: { basico: {}, infantil: {}, jovem: {} },
+  base: { basico: 0, infantil: 0, jovem: 0 },
+  dias: [],
+  jogos: {},
+  mira: 0
+});
 export const maquina = { fraco: false, layout: '', versao: '', aparencia: null, perfis: [] };
 export let perfil = { id: '', nome: '', modo: '', visitante: true };
 let D = novo(),
@@ -19,6 +26,9 @@ export const despeja = () => {
 export function abre(p, dados) {
   perfil = { id: p.id || '', nome: p.apelido || '', modo: p.modo || 'basico', visitante: !p.id };
   D = Object.assign(novo(), dados || {});
+  // Perfis criados antes da fase Jovem
+  D.prog.jovem ||= {};
+  D.base.jovem ||= 0;
   memoria.clear();
   if (!D.kv['clicaqui-aparencia'] && maquina.aparencia) D.kv['clicaqui-aparencia'] = JSON.stringify(maquina.aparencia);
 }

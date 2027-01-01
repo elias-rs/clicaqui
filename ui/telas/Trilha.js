@@ -1,5 +1,5 @@
 import { sessao, perfil, ate, feita, resultado, resumo, piorLicao, mira, fecha } from '../nucleo/loja.js';
-import { LISTA, GRUPOS, POR, JOGOS } from '../dados/licoes.js';
+import { LISTA, GRUPOS, POR, JOGOS, ABAS, NOME_MODO } from '../dados/licoes.js';
 import { COISAS } from '../nucleo/figuras.js';
 import { toca } from '../nucleo/som.js';
 import { vai } from '../nucleo/app.js';
@@ -14,14 +14,17 @@ export default class Trilha extends Comum {
     super(p);
     this.state = { ap: this.lerAp(p), modo: sessao.getItem('clicaqui-aba') || perfil.modo || 'basico', aviso: '' };
     this.arte = el => {
-      if (el) el.innerHTML = COISAS[this.state.modo === 'infantil' ? 'estrela' : 'alvo'] + '<svg class="seta-c" viewBox="0 0 64 64"><path d="M14 6v44l11-10 8 17 8-4-8-16h15z" fill="#fff" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/></svg>';
+      if (el)
+        el.innerHTML =
+          COISAS[this.state.modo === 'infantil' ? 'estrela' : 'alvo'] +
+          '<svg class="seta-c" viewBox="0 0 64 64"><path d="M14 6v44l11-10 8 17 8-4-8-16h15z" fill="#fff" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/></svg>';
     };
   }
   doce() {
     return this.state.modo === 'infantil';
   }
   cor() {
-    return this.doce() ? 'n0' : 'n1';
+    return this.doce() ? 'n0' : this.state.modo === 'jovem' ? 'n2' : 'n1';
   }
   renderVals() {
     const modo = this.state.modo,
@@ -44,23 +47,26 @@ export default class Trilha extends Comum {
       subT: feitas + ' de ' + L.length + ' lições concluídas',
       dias: R.dias === 1 ? '1 dia' : R.dias + ' dias',
       estr: R.estrelas === 1 ? '1 estrela' : R.estrelas + ' estrelas',
-      modos: [
-        ['infantil', 'Infantil'],
-        ['basico', 'Básico']
-      ].map(m => ({
-        nome: m[1],
-        on: modo === m[0],
-        pegar: () => {
-          sessao.setItem('clicaqui-aba', m[0]);
-          this.setState({ modo: m[0], aviso: '' });
-          setTimeout(() => this.arte(document.querySelector('.arte-m')));
-        }
-      })),
+      modos: ABAS[perfil.modo || 'basico']
+        .map(id => [id, NOME_MODO[id]])
+        .map(m => ({
+          nome: m[1],
+          on: modo === m[0],
+          pegar: () => {
+            sessao.setItem('clicaqui-aba', m[0]);
+            this.setState({ modo: m[0], aviso: '' });
+            setTimeout(() => this.arte(document.querySelector('.arte-m')));
+          }
+        })),
       sair: () => fecha(),
-      corB: inf ? 'var(--c1)' : 'var(--c2)',
+      corB: inf ? 'var(--c1)' : modo === 'jovem' ? 'var(--c3)' : 'var(--c2)',
       rot: feitas >= L.length ? 'Trilha completa! Repita a que quiser' : f ? 'Continue de onde parou, lição ' + n : 'Sua primeira lição',
       nome: l.nome,
-      sub: (inf ? 'Mundo ' : 'Etapa ') + (Math.floor((n - 1) / q) + 1) + ': ' + G[Math.floor((n - 1) / q)].nome,
+      sub:
+        (inf ? 'Mundo ' : modo === 'jovem' ? 'Desafio ' : 'Etapa ') +
+        (Math.floor((n - 1) / q) + 1) +
+        ': ' +
+        G[Math.floor((n - 1) / q)].nome,
       bot: f ? 'Continuar' : 'Começar',
       ir: () => ir(n),
       extras: [
@@ -83,11 +89,11 @@ export default class Trilha extends Comum {
           txt: 'Segurar, levar e soltar, sem pressa',
           b: 'var(--c5)',
           d: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
-          ir: () => ir(inf ? 14 : 34)
+          ir: () => ir({ infantil: 14, jovem: 13, basico: 34 }[modo])
         }
       ],
       aviso: this.state.aviso,
-      nosC: 'nos' + (inf ? ' cinco' : ''),
+      nosC: 'nos' + (q === 5 ? ' cinco' : ''),
       grupos: G.map((g, j) => {
         const N = L.slice(j * q, j * q + q),
           c = N.filter((_, a) => feita(modo, j * q + a + 1)).length;
