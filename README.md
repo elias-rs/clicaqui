@@ -13,6 +13,7 @@ Feito em Rust, em português, sem anúncios e sem conta na internet.
 
 - **Básico:** 60 lições em 6 etapas: mover e apontar, botão esquerdo, botão direito e roda, segurar e soltar, mouse com teclado e tarefas do dia a dia. A primeira de cada etapa fica sempre aberta.
 - **Infantil:** 30 lições em 6 mundos, com personagens e 6 minigames com barra de vida e poções.
+- **Jovem:** 30 lições em 6 desafios para o Ensino Médio, com alvos menores, mais ritmo e tarefas de estudo e edição.
 - **Mão na tela:** um mouse desenhado mostra o dedo que age e repete ao vivo cada clique, giro da roda e tecla.
 - **Mapa do cursor:** no fim da lição, o caminho que a mão fez, com acertos e erros.
 - **Mira de um minuto** e **reforço** da lição com mais erros.
